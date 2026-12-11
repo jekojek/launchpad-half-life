@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchpad Half-Life — how long do Solana launches actually live?</title>
+<meta name="description" content="Survival rates and liquidity half-life of Solana token launches by launchpad, powered by CoinGecko onchain data.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">◐</div>
+    <div>
+      <h1>Launchpad Half-Life</h1>
+      <p>How long do Solana launches actually live — by launchpad?</p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <button id="shareBtn" class="ghost">Copy share card</button>
+    <button id="walletBtn" class="ghost">Connect wallet (read-only)</button>
+  </div>
+</header>
+
+<div id="modeBanner" class="banner" hidden></div>
+
+<section class="hero" id="hero"></section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Survival by launchpad</h2>
+    <div class="thresholds">
+      <label>Alive = reserve ≥ $<span id="resVal">1,000</span>
+        <input type="range" id="resRange" min="100" max="10000" step="100" value="1000"></label>
+      <label>and 24h volume ≥ $<span id="volVal">100</span>
+        <input type="range" id="volRange" min="0" max="5000" step="50" value="100"></label>
+    </div>
+  </div>
+  <div id="chart"></div>
+  <div class="table-wrap"><table id="statsTable"></table></div>
+  <p class="note">Rates show Wilson 95% intervals. Small cohorts are labelled with their n — we would rather show uncertainty than fake precision.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Observed launches</h2>
+    <div class="filters">
+      <select id="dexFilter"><option value="">All launchpads</option></select>
+      <select id="ageFilter">
+        <option value="0">Any age</option><option value="1">≥ 1 day</option>
+        <option value="7">≥ 7 days</option><option value="30">≥ 30 days</option>
+      </select>
+      <input id="search" type="search" placeholder="Search symbol…">
+    </div>
+  </div>
+  <div class="table-wrap"><table id="poolTable"></table></div>
+</section>
+
+<section class="panel" id="method">
+  <h2>Methodology — read before trusting the numbers</h2>
+  <ul>
+    <li><strong>Cohort:</strong> pools created on each Solana launchpad DEX. With a CoinGecko Analyst key the app pulls true backward cohorts through the onchain <em>Megafilter</em> endpoint (<code>pool_created_at</code> windows), so day-30 survival is measurable today. Without a key it shows a live GeckoTerminal snapshot, labelled as demo data with its sample limits.</li>
+    <li><strong>Alive:</strong> reserve and 24h volume above the thresholds above (adjustable — watch how fragile the ranking is).</li>
+    <li><strong>What the curve is:</strong> for each horizon, the share of pools at least that old that are <em>still alive today</em>. It is a cross-sectional survival estimate, not a tracked death time — with small cohorts it can wobble, which is why n and confidence intervals are always shown.</li>
+    <li><strong>Half-life:</strong> interpolated age where that curve crosses 50%; shown as — when already below 50% at the first horizon (not estimable).</li>
+    <li><strong>Bias:</strong> snapshot mode over-observes pools that are still active; dead pools drop out of DEX listings, so demo survival is an upper bound. Megafilter cohort mode removes most of this bias.</li>
+    <li>Not financial advice. Most launches die; this tool measures how fast, and where.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> (onchain / GeckoTerminal). Built for the Long Tail hackathon — Analytics, Data &amp; Media track.</p>
+  <p id="generatedAt"></p>
+</footer>
+
+<div id="drawer" hidden>
+  <div class="drawer-card">
+    <button id="drawerClose" aria-label="Close">×</button>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
