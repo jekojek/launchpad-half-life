@@ -1,0 +1,14 @@
+{
+  "name": "launchpad-half-life",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Survival rates and liquidity half-life of Solana token launches by launchpad, powered by CoinGecko onchain data.",
+  "scripts": {
+    "start": "node server.mjs",
+    "fetch": "node scripts/fetch-data.mjs",
+    "test": "node test/survival.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
