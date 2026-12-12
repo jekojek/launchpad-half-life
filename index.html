@@ -59,11 +59,11 @@
 <section class="panel" id="method">
   <h2>Methodology — read before trusting the numbers</h2>
   <ul>
-    <li><strong>Cohort:</strong> pools created on each Solana launchpad DEX. With a CoinGecko Analyst key the app pulls true backward cohorts through the onchain <em>Megafilter</em> endpoint (<code>pool_created_at</code> windows), so day-30 survival is measurable today. Without a key it shows a live GeckoTerminal snapshot, labelled as demo data with its sample limits.</li>
+    <li><strong>Cohort:</strong> pools created on each Solana launchpad DEX. With a CoinGecko Analyst key the app pulls true backward cohorts through the onchain <em>Megafilter</em> endpoint (<code>pool_created_hour_min/max</code> age windows, validated per pool), so pools aged 30d+ can be checked for activity today. Fetch coverage per launchpad/window is recorded in the dataset and warned about in the UI when incomplete. Without a key it shows a live GeckoTerminal snapshot, labelled as demo data with its sample limits.</li>
     <li><strong>Alive:</strong> reserve and 24h volume above the thresholds above (adjustable — watch how fragile the ranking is).</li>
     <li><strong>What the curve is:</strong> for each horizon, the share of pools at least that old that are <em>still alive today</em>. It is a cross-sectional survival estimate, not a tracked death time — with small cohorts it can wobble, which is why n and confidence intervals are always shown.</li>
-    <li><strong>Half-life:</strong> interpolated age where that curve crosses 50%; shown as — when already below 50% at the first horizon (not estimable).</li>
-    <li><strong>Bias:</strong> snapshot mode over-observes pools that are still active; dead pools drop out of DEX listings, so demo survival is an upper bound. Megafilter cohort mode removes most of this bias.</li>
+    <li><strong>Half-life:</strong> interpolated age where that curve crosses 50%; shown as ≤50% @1d when already below 50% at the first horizon (a share statement, not a lifespan), and as — when the cross-section rises between horizons or never crosses. Launchpad ranking headlines are withheld while fetch coverage is incomplete.</li>
+    <li><strong>Bias:</strong> snapshot mode over-observes pools that are still active; dead pools drop out of DEX listings, so demo rates are biased upward (not a guaranteed bound). Megafilter mode samples by creation-age window instead, but whether every dead pool remains indexed upstream is not proven — treat denominators as observed cohorts, not a census. Pools whose reserve/volume is missing or invalid are excluded and counted as unknown, never as dead. A migrated pool is measured at its launchpad pool only; token-level migration is not tracked.</li>
     <li>Not financial advice. Most launches die; this tool measures how fast, and where.</li>
   </ul>
 </section>
